@@ -1,4 +1,15 @@
-# 예선 2차: SafeShare
+<p align="center">
+  <img src="../docs/images/safeshare-mark.svg" alt="SafeShare 앱 아이콘" width="88" height="88">
+</p>
+<h1 align="center">SafeShare</h1>
+<p align="center"><strong>확인한 맥락은 재사용하고, 바뀐 조건은 다시 확인합니다.</strong><br>SCPC 2026 AI Challenge · 예선 2차 Android Mobile Agent</p>
+<p align="center">
+  <a href="#flow">사용자 흐름</a> ·
+  <a href="#screens">앱 화면</a> ·
+  <a href="#boundaries">안전 경계</a> ·
+  <a href="SOURCE_BUILD_README.md">빌드 안내</a> ·
+  <a href="../README.md">저장소 홈</a>
+</p>
 
 `SafeShare`는 사용자가 파일을 공유하기 전에 목적, 대상 대화방, 현재 역할과 허용 범위를 확인하고, 확인된 맥락을 다음 세션에서 안전하게 재사용하는 Android Mobile Agent입니다. 조건이 달라지면 전체 상태를 초기화하지 않고 영향을 받은 초안만 보류·취소·재계획합니다.
 
@@ -12,6 +23,7 @@
 
 제품 UI와 평가용 Probe는 동일한 `SafeShareCore`를 사용합니다. 코어는 durable state와 action ledger를 함께 관리하며, 프로세스가 다시 시작되면 달라진 의존성만 복구합니다. 비교 모드는 같은 snapshot을 `FULL`과 `CLAIM-OFF`로 분리해 실행하므로 두 실행의 상태가 섞이지 않습니다.
 
+<a id="flow"></a>
 ## 사용자 흐름
 
 1. **E1 Learn**: TEXT, LINK 또는 PDF를 검토하고 목적, 대상, 현재 권한과 허용 범위를 확인합니다.
@@ -19,6 +31,7 @@
 3. **E3 Exception**: room, role, scope 또는 link 접근 조건이 달라지면 영향을 받은 초안만 `HELD`로 저장하고 프로세스를 종료합니다.
 4. **E4 Recover**: 새로운 프로세스에서 checkpoint를 읽고, 달라진 의존성만 취소·재계획한 뒤 사용자 확인으로 복구합니다.
 
+<a id="screens"></a>
 ## 실제 앱 화면
 
 최종 제출 `APP.apk`를 Android 15/API 35 에뮬레이터에서 직접 실행해 캡처했습니다. 표시된 파일명, 대화방과 처리 기록은 실제 개인정보나 대회 비공개 데이터가 아닌 합성 예시입니다.
@@ -43,6 +56,7 @@
 
 핵심 메커니즘은 **확인된 route 재사용과 dependency-scoped recovery**입니다. 조건이 바뀌었을 때 모든 맥락을 버리는 대신, 실제로 영향을 받은 초안과 의존성만 다시 확인합니다.
 
+<a id="boundaries"></a>
 ## 안전 경계
 
 - 실행 중 LLM, 외부 모델과 백엔드를 사용하지 않습니다.

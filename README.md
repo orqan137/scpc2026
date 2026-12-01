@@ -1,8 +1,36 @@
-# SCPC 2026 AI Challenge
+<p align="center">
+  <img src="docs/images/safeshare-mark.svg" alt="SafeShare 앱 아이콘" width="88" height="88">
+</p>
+<h1 align="center">SCPC 2026 AI Challenge</h1>
+<p align="center"><strong>입력 근거로 판단하고, 확인한 맥락을 안전하게 재사용합니다.</strong><br>Python 에이전트 하네스 · Android SafeShare</p>
+<p align="center">
+  <a href="#start">시작하기</a> ·
+  <a href="round1/README.md">예선 1차</a> ·
+  <a href="round2/README.md">SafeShare</a> ·
+  <a href="round2/SOURCE_BUILD_README.md">빌드 안내</a> ·
+  <a href="#public-scope">공개 범위</a>
+</p>
 
 Samsung Collegiate Programming Challenge(SCPC) 2026 AI 챌린지에 참가하며 개발한 코드와 검증 기록을 정리한 저장소입니다. 예선 1차에서는 JSON 형태의 작업 상태를 해석하는 결정적 에이전트 하네스를 구현했고, 예선 2차에서는 여러 세션에 걸쳐 공유 맥락을 안전하게 재사용하는 Android 앱 `SafeShare`를 개발했습니다.
 
-## 결과
+<a id="start"></a>
+## 시작하기
+
+| 살펴볼 내용 | 진입점 | 실행 조건 |
+| --- | --- | --- |
+| 결정적 판단 로직과 CSV 생성 | [예선 1차 실행 안내](round1/README.md#실행-방법) | Python 3.10+, 참가 권한으로 받은 task JSONL |
+| SafeShare 흐름과 실제 앱 화면 | [예선 2차 소개](round2/README.md) | 소스·스크린샷은 공개 저장소에서 확인 가능 |
+| Android 앱의 단위 테스트와 빌드 | [클린 빌드 안내](round2/SOURCE_BUILD_README.md) | JDK 17, Android SDK 35, 공식 starter AAR |
+
+예선 1차 입력을 `round1/data/tasks.jsonl`에 준비했다면 저장소 루트에서 실행합니다.
+
+```bash
+python -S round1/code/run.py submit
+```
+
+결과는 `round1/output/submission.csv`에 생성됩니다. SafeShare 빌드는 `round2/`를 작업 디렉터리로 사용합니다. 공식 입력과 starter AAR는 재배포하지 않으므로 공개 저장소만으로 대회 점수나 공식 Probe 실행을 재현할 수는 없습니다.
+
+## 참가 결과
 
 | 단계 | 결과 | 구현물 |
 | --- | --- | --- |
@@ -62,6 +90,7 @@ scpc2026/
   </tr>
 </table>
 
+<a id="public-scope"></a>
 ## 공개 범위
 
 저장소에는 참가자가 작성한 코드와 공개용 설명만 포함했습니다. 다음 자료는 재배포 권한과 개인정보·평가 무결성을 고려해 제외했습니다.
@@ -75,7 +104,7 @@ scpc2026/
 
 ## 개발 보조 도구
 
-개발 과정에서 OpenAI Codex와 Anthropic Claude를 구현, 코드 검토, 테스트 작성과 문서 초안에 사용했습니다. 두 아키텍처 이미지는 실제 소스 구조를 바탕으로 OpenAI 이미지 생성 도구로 제작한 뒤 구성 요소와 연결 관계를 검수했습니다. 이 도구들은 개발 시점에만 사용했으며, 공개한 프로그램은 실행 중에 모델을 호출하지 않습니다.
+개발 과정에서 OpenAI Codex와 Anthropic Claude를 구현, 코드 검토, 테스트 작성과 문서 초안에 사용했습니다. 두 아키텍처 이미지는 실제 소스 구조를 바탕으로 OpenAI 이미지 생성 도구로 제작한 뒤 구성 요소와 연결 관계를 검수했습니다. README의 SafeShare 마크는 [기존 Android 앱 아이콘](round2/app-code/candidate_app/app/src/main/res/drawable/ic_safeshare.xml)의 경로와 색상을 SVG로 옮긴 것입니다. 이 도구들은 개발 시점에만 사용했으며, 공개한 프로그램은 실행 중에 모델을 호출하지 않습니다.
 
 ## 라이선스
 
