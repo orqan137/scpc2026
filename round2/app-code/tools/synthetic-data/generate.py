@@ -1053,6 +1053,7 @@ def unexpected_generated_files(output: Path, expected: set[Path]) -> list[Path]:
 
 
 def generate(output: Path) -> dict[str, Any]:
+    output = output.resolve()
     input_dir = output / "app-input"
     oracle_dir = output / "test-oracle"
     holdout_input_dir = output / "generalization" / "holdout-input"
@@ -1174,6 +1175,22 @@ def generate(output: Path) -> dict[str, Any]:
             for document in oracles
         ],
     }
+    # Source references above are relative to the default output directory.
+    # Keep inputs, oracles and PDF references local to the generated pack.
+    default_output = script_dir / "generated"
+    if output != default_output:
+        for entry in (
+            manifest["requirements"],
+            *manifest["schemas"].values(),
+            manifest["source_provenance"],
+        ):
+            source = Path(os.path.abspath(default_output / entry["path"]))
+            # Windows cannot express a relative path across different drives.
+            entry["path"] = (
+                source.as_posix()
+                if source.drive != output.drive
+                else Path(os.path.relpath(source, output)).as_posix()
+            )
     write_json(output / "manifest.json", manifest)
 
     # Keep this manifest in the test-only resource tree.  It intentionally does

@@ -931,7 +931,7 @@ def validate_manifest(
     expect_string(document["validator_sha256"], manifest_path, "/validator_sha256", errors, minimum=64, maximum=64, pattern=SHA256_PATTERN)
     expect_string(document["canonical_json"], manifest_path, "/canonical_json", errors, maximum=200)
 
-    tool_root = manifest_path.parent.parent
+    tool_root = Path(__file__).resolve().parent
     for field, filename in (("generator_sha256", "generate.py"), ("validator_sha256", "validate.py")):
         tool_path = tool_root / filename
         if not tool_path.is_file():
