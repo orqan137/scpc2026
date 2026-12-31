@@ -1,3 +1,5 @@
 jsonschema==4.26.0
 reportlab==4.4.9
 pypdf==7.4.2
+# ReportLab allows older Pillow builds. Keep the floor current and allow patch releases.
+pillow>=13.0.0
